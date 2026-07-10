@@ -1,6 +1,7 @@
 workflows:
-  android-release:
-    name: Android Release
+  android-build:
+    name: Android Build
+
     max_build_duration: 60
 
     environment:
@@ -9,11 +10,15 @@ workflows:
 
     scripts:
       - npm install
-      - npm run build
+      - npm run build:mobile
       - npx cap sync android
       - cd android
       - chmod +x gradlew
+      - ./gradlew assembleDebug
       - ./gradlew assembleRelease
+      - ./gradlew bundleRelease
 
     artifacts:
-      - android/app/build/outputs/**/*.apk
+      - android/app/build/outputs/apk/debug/*.apk
+      - android/app/build/outputs/apk/release/*.apk
+      - android/app/build/outputs/bundle/release/*.aab
