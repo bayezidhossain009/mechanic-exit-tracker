@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mechanic Exit Tracker</string>
+    <string name="title_activity_main">Mechanic Exit Tracker</string>
+    <string name="package_name">com.bottomsgallery.mechanicexittracker</string>
+    <string name="custom_url_scheme">com.bottomsgallery.mechanicexittracker</string>
+</resources>
