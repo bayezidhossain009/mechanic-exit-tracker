@@ -5,7 +5,7 @@ workflows:
     max_build_duration: 60
 
     environment:
-      node: 20
+      node: 22
       java: 17
 
     cache:
@@ -17,7 +17,7 @@ workflows:
     scripts:
       - name: Install dependencies
         script: |
-          npm ci
+          npm install
 
       - name: Build Mobile App
         script: |
