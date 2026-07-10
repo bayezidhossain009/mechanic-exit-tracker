@@ -8,6 +8,9 @@ workflows:
       node: 22
       java: 21
 
+      android_signing:
+        - Bayezid Hossain
+
     cache:
       cache_paths:
         - ~/.npm
@@ -49,8 +52,3 @@ workflows:
       - android/app/build/outputs/apk/debug/*.apk
       - android/app/build/outputs/apk/release/*.apk
       - android/app/build/outputs/bundle/release/*.aab
-
-    publishing:
-      email:
-        recipients:
-          - your-email@example.com
