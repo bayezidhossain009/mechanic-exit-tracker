@@ -1,6 +1,6 @@
 workflows:
   android-build:
-    name: Android Build
+    name: Mechanic Exit Tracker Android
 
     max_build_duration: 60
 
@@ -8,17 +8,49 @@ workflows:
       node: 20
       java: 17
 
+    cache:
+      cache_paths:
+        - ~/.npm
+        - ~/.gradle/caches
+        - ~/.gradle/wrapper
+
     scripts:
-      - npm install
-      - npm run build:mobile
-      - npx cap sync android
-      - cd android
-      - chmod +x gradlew
-      - ./gradlew assembleDebug
-      - ./gradlew assembleRelease
-      - ./gradlew bundleRelease
+      - name: Install dependencies
+        script: |
+          npm ci
+
+      - name: Build Mobile App
+        script: |
+          npm run build:mobile
+
+      - name: Sync Capacitor
+        script: |
+          npx cap sync android
+
+      - name: Build Debug APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Build Release APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Build Release AAB
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
 
     artifacts:
       - android/app/build/outputs/apk/debug/*.apk
       - android/app/build/outputs/apk/release/*.apk
       - android/app/build/outputs/bundle/release/*.aab
+
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
